@@ -1,0 +1,18 @@
+{
+  "jemh104.pdf": {
+    "source_title": "Mathematics — Textbook for Class X, Chapter 4: Quadratic Equations (Reprint 2026-27)",
+    "source_organisation": "NCERT",
+    "board": "CBSE",
+    "class_level": 10,
+    "chapter": "Quadratic Equations"
+  },
+  "Maths_SecP1X_2026-27.pdf": {
+    "source_title": "Mathematics Subject Code – 041 & 241, Class – X (2026-27)",
+    "source_organisation": "CBSE",
+    "board": "CBSE",
+    "class_level": 10,
+    "chapter": "Quadratic Equations",
+    "include_pages": [4],
+    "section_filter": "QUADRATIC EQUATIONS"
+  }
+}

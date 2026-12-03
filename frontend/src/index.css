@@ -1,0 +1,302 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Aura Coach — Clay · Light Intaglio Theme Tokens & Surface Grammar
+   Translated directly from DESIGN.md
+   ========================================================================== */
+:root {
+  /* Light chrome */
+  --clay-bg: #FFF8F0;
+  --clay-surface: #FEFCF9;
+  --clay-surface-alt: #F5EDE3;
+  --clay-border: #E8DFD3;
+  --clay-border-control: #807362;
+  --clay-text: #2D3047;
+  --clay-text-muted: #575964;
+  --clay-text-faint: #9B9DAB; /* disabled controls ONLY */
+  --clay-ink-accent: #1E202F; /* intaglio band ink: 5.52-9.89:1 on all permitted accents */
+  --clay-shadow: #D4C9BB;
+  --clay-shadow-bold: #2D3047;
+
+  /* Theme-invariant accents */
+  --accent-teal: #7ECEC5;
+  --accent-teal-deep: #5FB5AB;
+  --accent-purple: #A78BCA;
+  --accent-gold: #E8C77B;
+  --accent-gold-deep: #D4AF5F;
+  --accent-gold-dark: #9A7B3D;
+  --accent-coral: #E8927C;
+  --accent-success: #7BC6A0;
+  --accent-error: #D98A8A;
+
+  /* Intaglio Light Mode Washes (18% accent over cream) */
+  --wash-teal: #E8F0E8;
+  --wash-purple: #EFE4E9;
+  --wash-gold: #FBEFDB;
+  --wash-coral: #FBE6DB;
+
+  /* Intaglio 4-stop vertical bands (0% / 13% / 87% / 100%, opaque stops) */
+  --band-raised: linear-gradient(180deg, #FFFFFF 0%, #FEFCF9 13%, #FEFCF9 87%, #E8E4DF 100%);
+  --band-well: linear-gradient(180deg, #E0D7CC 0%, #F5EDE3 13%, #F5EDE3 87%, #FDFBF8 100%);
+  --band-tray: linear-gradient(180deg, #DAD0C5 0%, #EBE2D7 13%, #EBE2D7 87%, #F9F6F3 100%);
+
+  /* Pre-blended opaque intaglio accent bands (30% white top / mid / 12% #2D3047 bottom) */
+  --band-teal: linear-gradient(180deg, #A5DDD6 0%, #7ECEC5 13%, #7ECEC5 87%, #74BCB6 100%);
+  --band-purple: linear-gradient(180deg, #C1AEDB 0%, #A78BCA 13%, #A78BCA 87%, #9880BA 100%);
+  --band-gold: linear-gradient(180deg, #EFD8A3 0%, #E8C77B 13%, #E8C77B 87%, #D1B575 100%);
+  --band-coral: linear-gradient(180deg, #EFB3A3 0%, #E8927C 13%, #E8927C 87%, #D18676 100%);
+  --band-success: linear-gradient(180deg, #A3D7BD 0%, #7BC6A0 13%, #7BC6A0 87%, #72B495 100%);
+  --band-error: linear-gradient(180deg, #E4ADAD 0%, #D98A8A 13%, #D98A8A 87%, #C47F82 100%);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--clay-bg);
+    color: var(--clay-text);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  /* Two-tone accessible keyboard focus ring from DESIGN.md (#14162A + #FFFDF7) */
+  *:focus-visible {
+    outline: 3px solid #14162A;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #FFFDF7;
+  }
+}
+
+/* ==========================================================================
+   Intaglio Surfaces & Elevation Axes (DESIGN.md)
+   - Interactive controls cast a diagonal blur-0 drop: (3,3) -> pressed (1,1)
+   - Resting canvas cards cast vertical soft drop: (0,3) blur 10 rgba(45,48,71,0.08)
+   - Sunken wells & trays cast NO shadow at all
+   ========================================================================== */
+@layer components {
+  .clay-raised {
+    background-image: var(--band-raised);
+  }
+
+  .clay-well {
+    background-image: var(--band-well);
+    box-shadow: none !important;
+  }
+
+  .clay-tray {
+    background-image: var(--band-tray);
+    box-shadow: none !important;
+  }
+
+  .clay-band-teal {
+    background-image: var(--band-teal);
+    color: var(--clay-ink-accent);
+  }
+
+  .clay-band-purple {
+    background-image: var(--band-purple);
+    color: var(--clay-ink-accent);
+  }
+
+  .clay-band-gold {
+    background-image: var(--band-gold);
+    color: var(--clay-ink-accent);
+  }
+
+  .clay-band-coral {
+    background-image: var(--band-coral);
+    color: var(--clay-ink-accent);
+  }
+
+  .clay-band-success {
+    background-image: var(--band-success);
+    color: var(--clay-ink-accent);
+  }
+
+  .clay-band-error {
+    background-image: var(--band-error);
+    color: var(--clay-ink-accent);
+  }
+
+  /* Sharp offset shadow tokens */
+  .clay-shadow-card {
+    box-shadow: 0px 3px 10px 0px rgba(45, 48, 71, 0.08);
+  }
+
+  .clay-shadow-soft {
+    box-shadow: 0px 4px 12px 0px rgba(45, 48, 71, 0.06);
+  }
+
+  .clay-shadow-control {
+    box-shadow: 3px 3px 0px 0px var(--clay-shadow);
+  }
+
+  .clay-shadow-bold {
+    box-shadow: 3px 3px 0px 0px var(--clay-shadow-bold);
+  }
+
+  .clay-shadow-bold-compact {
+    box-shadow: 2px 2px 0px 0px var(--clay-shadow-bold);
+  }
+
+  /* ClayPressable Physics: scale 0.97 + shadow shrink 3px -> 1px over 80ms ease-out, spring release */
+  .clay-pressable {
+    transition: transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1),
+      box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .clay-pressable:active:not(:disabled) {
+    transition-duration: 80ms;
+    transition-timing-function: ease-out;
+    transform: scale(0.97) translate(2px, 2px);
+  }
+
+  .clay-pressable.clay-shadow-bold:active:not(:disabled) {
+    box-shadow: 1px 1px 0px 0px var(--clay-shadow-bold);
+  }
+
+  .clay-pressable.clay-shadow-control:active:not(:disabled) {
+    box-shadow: 1px 1px 0px 0px var(--clay-shadow);
+  }
+
+  .clay-pressable.clay-shadow-bold-compact:active:not(:disabled) {
+    transform: scale(0.97) translate(1px, 1px);
+    box-shadow: 1px 1px 0px 0px var(--clay-shadow-bold);
+  }
+
+  /* Typography roles from DESIGN.md */
+  .type-display-lg {
+    font-family: "Fredoka", system-ui, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .type-h1 {
+    font-family: "Fredoka", system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .type-h2 {
+    font-family: "Fredoka", system-ui, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .type-title-xs {
+    font-family: "Fredoka", system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .type-section-title {
+    font-family: "Fredoka", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .type-stat-number {
+    font-family: "Fredoka", system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+
+  .type-button {
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .type-label-md {
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .type-label-sm {
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .type-pill-badge {
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  .type-body-md {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .type-body-sm {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+  }
+
+  .type-caption-bold {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+  }
+
+  /* Entrance animation (300ms easeClay, 16px rise) */
+  @keyframes clayRise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-clay-rise {
+    animation: clayRise 300ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  /* Input focus ring (accent blended with ink over 120ms) */
+  .clay-input-shell {
+    transition: border-color 120ms ease-out;
+  }
+  .clay-input-shell:focus-within {
+    border-color: #467874;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clay-pressable,
+  .clay-pressable:active:not(:disabled),
+  .animate-clay-rise {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
