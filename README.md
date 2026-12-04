@@ -223,9 +223,23 @@ Planned next steps (not yet implemented in the current release):
 - **Multi-Page Handwritten Solution Support**: Allow uploading and linking multiple solution photos within a single reasoning session.
 - **Broader Mathematical Topic Coverage**: Register additional domain verifiers and misconception models beyond linear equations and factored-product quadratics (such as general quadratics with irrational/complex roots and systems of equations).
 - **Richer Interactive Explanations**: Add visual algebraic and graphical aids connected to diagnosed misconceptions.
+---
+## Open-Source Libraries & Attributions
 
+StepWise is built using the following open-source technologies:
+
+| Technology | Purpose | License |
+|---|---|---|
+| React | Frontend UI | MIT |
+| TypeScript | Type-safe frontend development | Apache 2.0 |
+| FastAPI | Backend API framework | MIT |
+| SymPy | Symbolic mathematical verification | BSD |
+| Sentence Transformers | Text embeddings | Apache 2.0 |
+| FAISS | Vector similarity search | MIT |
+| SQLite | Persistent data storage | Public Domain |
+
+We acknowledge the developers and communities behind these open-source projects.
+
+Additional dependencies are listed in `frontend/package.json` and `backend/requirements.txt`.
 ---
 
-## Demo
-
-*Demo video link coming soon.*
