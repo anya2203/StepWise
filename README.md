@@ -3,7 +3,10 @@
 **Beyond the Answer. Understand the Thinking.**
 
 StepWise is an AI-powered mathematical reasoning diagnosis system. Rather than only grading a final answer as right or wrong, StepWise inspects a student's step-by-step working, locates the earliest mathematical break using symbolic verification, investigates *why* the error happened, and guides the student to repair and transfer their understanding.
+---
+### Walkthrough Video
 
+[![StepWise Walkthrough](https://img.youtube.com/vi/uhQcMYUqJrw/maxresdefault.jpg)](https://youtu.be/uhQcMYUqJrw)
 ---
 
 ## The Problem
